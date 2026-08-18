@@ -1,0 +1,9 @@
+docker/.env
+*.log
+*.dump
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+tmp/
+node_modules/
