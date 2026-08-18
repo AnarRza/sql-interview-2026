@@ -56,7 +56,7 @@ Sistem ilk dəfə qalxdıqda, verilənlər bazasının sağlamlığını və uzl
 | № | Mövzu | Status |
 |---|---|---|
 | Faza 0 | Repo skeleti, Docker + shopdb seed | ✅ Hazır |
-| Faza 1 | RDBMS nəzəriyyəsi, data tipləri, DDL | 🚧 Hazırlanır |
+| Faza 1 | RDBMS nəzəriyyəsi, data tipləri, DDL | ✅ Hazır |
 | Faza 2 | DML + SELECT dərinliyi | 🚧 Hazırlanır |
 | Faza 3 | JOIN növləri + set əməliyyatları | 🚧 Hazırlanır |
 | Faza 4 | Aggregate, GROUP BY, HAVING, window functions | 🚧 Hazırlanır |

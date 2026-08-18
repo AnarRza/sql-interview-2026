@@ -6,11 +6,11 @@ exit_code=0
 
 # Extract .md files mentioned in ROADMAP.md and README.md
 mentioned_files=$(mktemp)
-grep -oE '[a-zA-Z0-9_-]+\.md' ROADMAP.md README.md | sort | uniq > "$mentioned_files" || true
+grep -hoE '[a-zA-Z0-9_-]+\.md' ROADMAP.md README.md | sort | uniq > "$mentioned_files" || true
 
 # Find actual .md files on disk (excluding README.md, ROADMAP.md, FORMAT-STANDARTI.md, .github, node_modules)
 actual_files=$(mktemp)
-find . -type f -name "*.md" ! -path "*/.git/*" ! -path "*/node_modules/*" ! -name "README.md" ! -name "ROADMAP.md" ! -name "FORMAT-STANDARTI.md" -exec basename {} \; | sort | uniq > "$actual_files"
+find . -type f -name "*.md" ! -path "*/.git/*" ! -path "*/node_modules/*" ! -path "./README.md" ! -path "./ROADMAP.md" ! -path "./FORMAT-STANDARTI.md" -exec basename {} \; | sort | uniq > "$actual_files"
 
 # Compare: Mentioned but not on disk
 echo "Yoxlanılır: Sənəddə var, amma diskdə yoxdur..."
@@ -25,9 +25,8 @@ done < "$mentioned_files"
 echo "Yoxlanılır: Diskdə var, amma sənəddə (ROADMAP/README) yoxdur..."
 while IFS= read -r file; do
     if ! grep -q "^${file}$" "$mentioned_files"; then
-        echo "XƏBƏRDARLIQ: '$file' diskdə var, amma sənəddə qeyd edilməyib."
-        # Bunu xəta kimi qeyd etmirik ki, yeni fayllar əlavə edərkən problem yaratmasın, 
-        # ancaq istifadəçi bilsin. Sərt tələb yoxdur, amma yoxlamaq yaxşıdır.
+        echo "XƏTA: '$file' diskdə var, amma sənəddə qeyd edilməyib."
+        exit_code=1
     fi
 done < "$actual_files"
 

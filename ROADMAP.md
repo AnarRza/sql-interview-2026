@@ -2,10 +2,27 @@
 
 Aşağıdakı mövzular hər faza üzrə planlaşdırılmışdır. Fayllar yaradıldıqca linklər əlavə ediləcək.
 
+## Faza 0 — Quraşdırma
+- [Quraşdırma README](00-qurasdirma/README.md)
+- [Docker ilə Postgres](00-qurasdirma/01-docker-ile-postgres.md)
+- [psql Əmrləri](00-qurasdirma/02-psql-emrleri.md)
+- [GUI Alətləri](00-qurasdirma/03-gui-aletler.md)
+
 ## Faza 1 — RDBMS nəzəriyyəsi, data tipləri, DDL
-- RDBMS nəzəriyyəsi
-- Data tipləri
-- CREATE, ALTER, DROP
+- [01-esaslar/README](01-esaslar/README.md)
+- [RDBMS nədir](01-esaslar/01-rdbms-nedir.md)
+- [Relational model](01-esaslar/02-relational-model.md)
+- [SQL dilinin hissələri](01-esaslar/03-sql-dilinin-hisseleri.md)
+- [Tiplər: Numerik](01-esaslar/04-tipler-numerik.md)
+- [Tiplər: Mətn](01-esaslar/05-tipler-metn.md)
+- [Tiplər: Tarix və Zaman](01-esaslar/06-tipler-tarix-zaman.md)
+- [Tiplər: Digər](01-esaslar/07-tipler-diger.md)
+- [NULL anlayışı](01-esaslar/08-null-anlayisi.md)
+- [CREATE TABLE](01-esaslar/09-create-table.md)
+- [ALTER TABLE](01-esaslar/10-alter-table.md)
+- [DROP, TRUNCATE, DELETE](01-esaslar/11-drop-truncate-delete.md)
+- [Schema və search path](01-esaslar/12-schema-ve-search-path.md)
+- [Identity və Sequence](01-esaslar/13-identity-ve-sequence.md)
 
 ## Faza 2 — DML + SELECT dərinliyi
 - WHERE, ORDER BY, LIMIT
