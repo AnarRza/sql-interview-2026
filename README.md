@@ -1,76 +1,66 @@
-# SQL Interview 2026 - PostgreSQL Bilik Bazası
+# SQL Interview 2026
 
-Bu repozitoriya, 2026-cı ilin reallıqlarına uyğun olaraq, PostgreSQL üzrə həm fundamental, həm də irəli səviyyə bilikləri özündə cəmləşdirən, müsahibələrə hazırlıq məqsədli tam təcrübi və strukturlaşdırılmış bilik bazasıdır. Bütün dərslər və sorğular həqiqi verilənlər bazası üzərində, sübuta yetirilmiş və təsdiqlənmiş şəkildə yazılır.
+PostgreSQL üzrə müsahibəyə hazırlıq qeydlərim. Hər mövzuda qısa izah, nümunə sorğular və tapşırıqlar var. Sorğuların hamısı Docker-də qalxan `shopdb` bazası üzərində yoxlanılıb.
 
-## Repozitoriyanı Necə Çalışdırmalı?
+## Qurulum
 
-1. **Repozitoriyanı klonlayın və docker qovluğuna daxil olun:**
-   ```bash
-   git clone <repo-url> sql-interview-2026
-   cd sql-interview-2026/docker
-   ```
+Docker lazımdır.
 
-2. **Mühit dəyişənlərini ayarlayın:**
-   - **Git Bash istifadəçiləri üçün:**
-     ```bash
-     cp .env.example .env
-     ```
-   - **PowerShell istifadəçiləri üçün:**
-     ```powershell
-     Copy-Item .env.example .env
-     ```
+```bash
+git clone https://github.com/AnarRza/sql-interview-2026.git
+cd sql-interview-2026/docker
+cp .env.example .env
+docker compose up -d
+```
 
-3. **Konteyneri qaldırın:**
-   ```bash
-   docker compose up -d
-   ```
+PowerShell-də `cp` əvəzinə `Copy-Item .env.example .env` yazın.
 
-> **VACİB QEYD (Dil Dəstəyi barədə):**
-> Docker konteyneri məqsədli şəkildə `C.UTF-8` locale ilə quraşdırılır. Bu, hər mühitdə (Windows, Mac, Linux) skriptlərin qırılmadan, deterministik formada çalışmasını təmin edir. Lakin bunun nəticəsi olaraq `ORDER BY` istifadə edərkən azərbaycan hərfləri (ə, ö, ü və s.) əlifba sırasının sonunda gələcəkdir. Düzgün ardıcıllıq üçün ICU collation istifadə edə bilərsiniz:
-> ```sql
-> SELECT full_name FROM customers ORDER BY full_name COLLATE "az-AZ-x-icu";
-> ```
-
-## Standart Bağlantı Əmri
-Sistem hazır olduqdan sonra, bütün dərslər üçün verilənlər bazasına daxil olmaq üçün YALNIZ aşağıdakı komandadan istifadə edəcəyik:
+Bazaya qoşulmaq:
 
 ```bash
 docker exec -it sqledu-pg16 psql -U sqledu -d shopdb
 ```
 
-## Verilənlər Bazasının Yoxlanılması
-Sistem ilk dəfə qalxdıqda, verilənlər bazasının sağlamlığını və uzlaşmasını yoxlayan xüsusi skript (`03-verify.sql`) arxa planda avtomatik çalışır. Bu testlərin nəticəsinə baxmaq üçün 2 yolunuz var:
+Konteyner ilk dəfə qalxanda `init/` qovluğundakı skriptlər sxemi yaradır, test datasını yükləyir və `03-verify.sql` yoxlamasını işə salır. Nəticəyə baxmaq üçün:
 
-1. **Docker loglarından baxmaq:**
-   ```bash
-   docker compose logs postgres | grep -A 20 yoxlama
-   ```
+```bash
+docker compose logs postgres | grep -A 20 yoxlama
+```
 
-2. **Yenidən manual yoxlamaq:**
-   ```bash
-   docker exec -i sqledu-pg16 psql -U sqledu -d shopdb < init/03-verify.sql
-   ```
+Yoxlamanı əl ilə təkrar etmək üçün:
 
-## Fazaların Status Cədvəli
+```bash
+docker exec -i sqledu-pg16 psql -U sqledu -d shopdb < init/03-verify.sql
+```
 
-| № | Mövzu | Status |
+Konteyner `C.UTF-8` locale ilə qurulur ki, nəticələr hər sistemdə eyni olsun. Bunun bir yan təsiri var: `ORDER BY`-da ə, ö, ü kimi hərflər sona düşür. Azərbaycan əlifbası ilə sıralamaq lazımdırsa:
+
+```sql
+SELECT full_name FROM customers ORDER BY full_name COLLATE "az-AZ-x-icu";
+```
+
+## Mövzular
+
+| Faza | Mövzu | Vəziyyət |
 |---|---|---|
-| Faza 0 | Repo skeleti, Docker + shopdb seed | ✅ Hazır |
-| Faza 1 | RDBMS nəzəriyyəsi, data tipləri, DDL | ✅ Hazır |
-| Faza 2 | DML + SELECT dərinliyi | 🚧 Hazırlanır |
-| Faza 3 | JOIN növləri + set əməliyyatları | 🚧 Hazırlanır |
-| Faza 4 | Aggregate, GROUP BY, HAVING, window functions | 🚧 Hazırlanır |
-| Faza 5 | Subquery, CTE, recursive CTE | 🚧 Hazırlanır |
-| Faza 6 | Constraint, index növləri, normalizasiya, ER dizayn | 🚧 Hazırlanır |
-| Faza 7 | Transaction, ACID, isolation levels, lock, deadlock | 🚧 Hazırlanır |
-| Faza 8 | View, materialized view, function, procedure, trigger | 🚧 Hazırlanır |
-| Faza 9 | Postgres-spesifik | 🚧 Hazırlanır |
-| Faza 10 | İdarəetmə və Təhlükəsizlik | 🚧 Hazırlanır |
-| Faza 11 | Müsahibə və Audit | 🚧 Hazırlanır |
+| 0 | [Qurulum: Docker, psql, GUI alətləri](00-qurasdirma/) | hazırdır |
+| 1 | [RDBMS əsasları, data tipləri, DDL](01-esaslar/) | hazırdır |
+| 2 | DML və SELECT | yazılır |
+| 3 | JOIN növləri və set əməliyyatları | yazılır |
+| 4 | Aggregate, GROUP BY, HAVING, window functions | yazılır |
+| 5 | Subquery, CTE, recursive CTE | yazılır |
+| 6 | Constraint, index növləri, normalizasiya, ER dizayn | yazılır |
+| 7 | Transaction, ACID, isolation level, lock, deadlock | yazılır |
+| 8 | View, materialized view, function, procedure, trigger | yazılır |
+| 9 | PostgreSQL-ə xas imkanlar | yazılır |
+| 10 | İdarəetmə və təhlükəsizlik | yazılır |
+| 11 | Müsahibə və audit | yazılır |
 
-## Audit Skriptlərinin İşlədilməsi
+Ətraflı plan [ROADMAP.md](ROADMAP.md) faylındadır.
 
-Repozitoriyanın daxili strukturunun bütövlüyünü yoxlamaq üçün repo-nun kök qovluğundan aşağıdakı audit skriptlərini çalışdıra bilərsiniz (Git Bash tələb olunur):
+## Yoxlama skriptləri
+
+Repo-nun formatını, SQL bloklarını, linkləri və mündəricatı yoxlayır. Kök qovluqdan, Git Bash və ya Linux shell-də işə salın:
 
 ```bash
 bash scripts/audit-format.sh
